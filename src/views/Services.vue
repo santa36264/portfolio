@@ -92,64 +92,6 @@
                 </span>
               </div>
             </div>
-            
-            <div class="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
-              <div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white">
-                  ${{ service.startingPrice.toLocaleString() }}+
-                </div>
-                <div class="text-sm text-gray-500 dark:text-gray-400">{{ service.deliveryTime }}</div>
-              </div>
-              <button 
-                @click="openServiceModal(service)"
-                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
-              >
-                Learn More
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Package Deals -->
-      <section class="mb-20" data-aos="fade-up">
-        <h2 class="text-3xl font-bold mb-12 text-center text-gray-900 dark:text-white">
-          Package Deals
-        </h2>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div 
-            v-for="(pkg, index) in packages" 
-            :key="pkg.id"
-            class="package-card"
-            :class="{ 'popular': pkg.popular }"
-            data-aos="fade-up"
-            :data-aos-delay="index * 100"
-          >
-            <div v-if="pkg.popular" class="popular-badge">Most Popular</div>
-            
-            <div class="p-8">
-              <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{{ pkg.name }}</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-6">{{ pkg.description }}</p>
-              
-              <div class="mb-6">
-                <span class="text-4xl font-bold text-gray-900 dark:text-white">${{ pkg.price.toLocaleString() }}</span>
-                <span class="text-gray-500 dark:text-gray-400 ml-2">{{ pkg.duration }}</span>
-              </div>
-              
-              <ul class="space-y-3 mb-8">
-                <li v-for="feature in pkg.features" :key="feature" class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-gray-700 dark:text-gray-300">{{ feature }}</span>
-                </li>
-              </ul>
-              
-              <button class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold">
-                Get Started
-              </button>
-            </div>
           </div>
         </div>
       </section>
@@ -236,31 +178,17 @@
           </div>
         </div>
       </section>
-    </div>
-
-    <!-- Service Detail Modal -->
-    <ServiceModal
-      v-if="selectedService"
-      :service="selectedService"
-      :isVisible="showServiceModal"
-      @close="closeServiceModal"
-    />
+  </div>
   </div>
 </template>
 
 <script>
 import { ref, h } from 'vue'
-import { services, packages, process, faqs } from '../data/servicesData.js'
-import ServiceModal from '../components/ServiceModal.vue'
+import { services, process, faqs } from '../data/servicesData.js'
 
 export default {
   name: 'Services',
-  components: {
-    ServiceModal
-  },
   setup() {
-    const selectedService = ref(null)
-    const showServiceModal = ref(false)
     const activeFaq = ref(null)
 
     const getServiceIcon = (iconName) => {
@@ -287,31 +215,16 @@ export default {
       return icons[iconName] || icons['web-development']
     }
 
-    const openServiceModal = (service) => {
-      selectedService.value = service
-      showServiceModal.value = true
-    }
-
-    const closeServiceModal = () => {
-      showServiceModal.value = false
-      selectedService.value = null
-    }
-
     const toggleFaq = (index) => {
       activeFaq.value = activeFaq.value === index ? null : index
     }
 
     return {
       services,
-      packages,
       process,
       faqs,
-      selectedService,
-      showServiceModal,
       activeFaq,
       getServiceIcon,
-      openServiceModal,
-      closeServiceModal,
       toggleFaq
     }
   }
@@ -334,18 +247,6 @@ export default {
 
 .service-icon {
   @apply w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center mb-6 relative z-10;
-}
-
-.package-card {
-  @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 relative overflow-hidden;
-}
-
-.package-card.popular {
-  @apply border-blue-500 dark:border-blue-400 shadow-blue-500/20;
-}
-
-.popular-badge {
-  @apply absolute top-0 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-b-lg text-sm font-semibold;
 }
 
 .process-step {

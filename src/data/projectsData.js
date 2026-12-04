@@ -4,7 +4,7 @@ export const projects = [
     title: 'Hotel Booking System',
     description: 'A comprehensive full-stack booking system designed for hotels to manage reservations, rooms, and customer data efficiently.',
     category: 'Full-Stack',
-    techStack: ['Django', 'Vue.js', 'MySQL', 'REST API', 'Stripe', 'Redis', 'Celery'],
+    techStack: ['Laravel', 'Vue.js', 'MySQL', 'REST API', 'Stripe', 'Redis', 'Celery'],
     year: '2024',
     github: 'https://github.com/santa36264',
     demo: '#',
@@ -53,7 +53,7 @@ export const projects = [
     description: 'A comprehensive admin dashboard for e-commerce platforms with advanced analytics and inventory tracking.',
     category: 'Full-Stack',
     techStack: ['Laravel', 'React', 'MySQL', 'Chart.js', 'Redis', 'Tailwind CSS'],
-    year: '2023',
+    year: '2025',
     github: 'https://github.com/santa36264',
     demo: '#',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80',
@@ -73,6 +73,32 @@ export const projects = [
   },
   {
     id: 4,
+    title: 'Pharmacy ERP System',
+    description: 'Comprehensive, multi-tenant, multi-branch Pharmacy Management and Enterprise Resource Planning (ERP) System built for healthcare institutions, retail pharmacies, and pharmaceutical distribution networks.',
+    category: 'Full-Stack',
+    techStack: ['Node.js', 'Express', 'React', 'MySQL', 'REST API'],
+    year: '2026',
+    github: 'https://github.com/santa36264',
+    demo: '#',
+    image: '/Pharmacy/pharmacy-1.png',
+    images: [
+      '/Pharmacy/pharmacy-1.png',
+      '/Pharmacy/pharmacy-2.png',
+      '/Pharmacy/pharmacy-3.png',
+      '/Pharmacy/pharmacy-4.png',
+      '/Pharmacy/pharmacy-5.png'
+    ],
+    features: [
+      'Multi-tenant and multi-branch architecture',
+      'Inventory management with expiry tracking and low-stock alerts',
+      'Sales and billing with prescription management',
+      'Supplier and purchase order management',
+      'Role-based access control across branches',
+      'Financial reporting and analytics dashboard'
+    ]
+  },
+  {
+    id: 5,
     title: 'Weather Dashboard',
     description: 'An elegant weather dashboard that provides live weather data and forecasts using the OpenWeather API.',
     category: 'Frontend',
@@ -96,7 +122,7 @@ export const projects = [
     ]
   },
   {
-    id: 5,
+    id: 6,
     title: 'University Internship Management and Monitoring System',
     description: 'A comprehensive web-based platform for managing and monitoring university student internships, connecting students, supervisors, coordinators, and department heads in a single system.',
     category: 'Full-Stack',
@@ -123,7 +149,7 @@ export const projects = [
     ]
   },
   {
-    id: 6,
+    id: 7,
     title: 'Portfolio Website',
     description: 'This modern, responsive portfolio website showcasing projects, skills, and professional experience.',
     category: 'Frontend',

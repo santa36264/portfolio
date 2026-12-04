@@ -90,9 +90,9 @@ export default {
   emits: ['load', 'error'],
   setup(props, { emit }) {
     const imageRef = ref(null);
-    const isLoading = ref(true);
+    const isLoading = ref(false);
     const hasError = ref(false);
-    const currentSrc = ref('');
+    const currentSrc = ref(props.src || '');
 
     // Generate responsive image sources
     const generateResponsiveSrc = (src, width) => {
@@ -114,39 +114,30 @@ export default {
     });
 
     const onLoadStart = () => {
-      isLoading.value = true;
       hasError.value = false;
     };
 
     const onLoad = (event) => {
-      isLoading.value = false;
       hasError.value = false;
       emit('load', event);
     };
 
     const onError = (event) => {
-      isLoading.value = false;
       hasError.value = true;
-      
+
       // Try fallback image if available and not already using it
       if (props.fallback && currentSrc.value !== props.fallback) {
         currentSrc.value = props.fallback;
         return;
       }
-      
+
       emit('error', event);
     };
 
-    // Initialize image source
-    onMounted(() => {
-      currentSrc.value = optimizedSrc.value;
-    });
-
     // Watch for src changes
-    watch(() => props.src, () => {
-      isLoading.value = true;
+    watch(() => props.src, (newSrc) => {
       hasError.value = false;
-      currentSrc.value = optimizedSrc.value;
+      currentSrc.value = newSrc || optimizedSrc.value;
     });
 
     return {

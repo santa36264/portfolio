@@ -39,12 +39,11 @@
           
           <!-- Project Image -->
           <div v-if="project.image" class="relative overflow-hidden rounded-t-xl">
-            <OptimizedImage
+            <img
               :src="project.image" 
               :alt="project.title"
               class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
-              aspect-ratio="16/9"
-              :eager="index < 2"
+              @error="handleImageError"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
           </div>
@@ -154,14 +153,12 @@ import { ref, onMounted } from 'vue'
 import { useLoading } from '../composables/useLoading.js'
 import ProjectModal from './ProjectModal.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
-import OptimizedImage from './OptimizedImage.vue'
 
 export default {
   name: 'Projects',
   components: {
     ProjectModal,
-    LoadingSpinner,
-    OptimizedImage
+    LoadingSpinner
   },
   setup() {
     const { isLoading, error, executeWithLoading } = useLoading()
@@ -274,6 +271,41 @@ export default {
         ],
         duration: '5 months',
         role: 'Senior Full-Stack Developer'
+      },
+      {
+        title: 'Pharmacy ERP System',
+        description: 'Comprehensive, multi-tenant, multi-branch Pharmacy Management and ERP System built for healthcare institutions, retail pharmacies, and pharmaceutical distribution networks.',
+        fullDescription: 'A full-scale Enterprise Resource Planning system for pharmacies, handling multi-branch operations, inventory, prescriptions, billing, supplier management, and financial reporting under one platform.',
+        category: 'Full-Stack',
+        techStack: ['Node.js', 'Express', 'React', 'MySQL', 'REST API'],
+        github: 'https://github.com/santa36264',
+        demo: '#',
+        image: '/Pharmacy/pharmacy-1.png',
+        challenges: [
+          'Designing a multi-tenant architecture that isolates data per institution',
+          'Managing real-time stock levels across multiple branches simultaneously',
+          'Building a flexible role and permission system for diverse user types'
+        ],
+        solutions: [
+          'Implemented tenant-scoped database design with shared infrastructure',
+          'Built a centralized inventory sync engine with branch-level alerts',
+          'Designed a granular RBAC system configurable per branch and role'
+        ],
+        outcomes: [
+          'Reduced inventory waste by 35% through expiry tracking',
+          'Unified operations across multiple branches in a single dashboard',
+          'Streamlined prescription and billing workflows end to end'
+        ],
+        features: [
+          'Multi-tenant and multi-branch architecture',
+          'Inventory management with expiry tracking and low-stock alerts',
+          'Sales and billing with prescription management',
+          'Supplier and purchase order management',
+          'Role-based access control across branches',
+          'Financial reporting and analytics dashboard'
+        ],
+        duration: '5 months',
+        role: 'Full-Stack Developer'
       },
       {
         title: 'University Internship Management and Monitoring System',
@@ -402,6 +434,10 @@ export default {
       document.body.style.overflow = ''
     }
 
+    const handleImageError = (event) => {
+      event.target.src = '/placeholder.svg'
+    }
+
     onMounted(() => {
       loadProjects()
     })
@@ -414,7 +450,8 @@ export default {
       error,
       loadProjects,
       openProjectModal,
-      closeProjectModal
+      closeProjectModal,
+      handleImageError
     }
   }
 }
