@@ -44,7 +44,7 @@
               </div>
               <div class="min-w-0">
                 <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">LinkedIn</p>
-                <a href="https://www.linkedin.com/in/semre-demssie-9728b73a8/" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base text-blue-600 dark:text-blue-400 hover:underline break-all">
+                <a href="https://www.linkedin.com/in/santa1221/" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base text-blue-600 dark:text-blue-400 hover:underline break-all">
                   linkedin.com/in/semre-demssie
                 </a>
               </div>
